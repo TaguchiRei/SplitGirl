@@ -1,0 +1,157 @@
+{
+  "ExportTimestamp": "2026-11-16 19:11:33",
+  "Context": {
+    "sceneType": "editor",
+    "sceneName": "SampleScene",
+    "nodeCount": 10,
+    "maxDepth": 2
+  },
+  "Hierarchy": [
+    {
+      "sceneName": "SampleScene",
+      "stats": {
+        "rootCount": 4,
+        "nodeCount": 10,
+        "maxDepth": 2
+      },
+      "roots": [
+        {
+          "name": "Main Camera",
+          "isActive": true,
+          "components": [
+            "Transform",
+            "Camera",
+            "AudioListener",
+            "UniversalAdditionalCameraData"
+          ],
+          "siblingIndex": 0,
+          "tag": "MainCamera",
+          "layer": 0,
+          "children": []
+        },
+        {
+          "name": "Directional Light",
+          "isActive": true,
+          "components": [
+            "Transform",
+            "Light",
+            "UniversalAdditionalLightData"
+          ],
+          "siblingIndex": 1,
+          "tag": "Untagged",
+          "layer": 0,
+          "children": []
+        },
+        {
+          "name": "Global Volume",
+          "isActive": true,
+          "components": [
+            "Transform",
+            "Volume"
+          ],
+          "siblingIndex": 2,
+          "tag": "Untagged",
+          "layer": 0,
+          "children": []
+        },
+        {
+          "name": "SplitGirl",
+          "isActive": true,
+          "components": [
+            "Transform",
+            "Humanoid",
+            "Animator",
+            "Vrm10Instance"
+          ],
+          "siblingIndex": 3,
+          "tag": "Untagged",
+          "layer": 0,
+          "children": [
+            {
+              "name": "Root",
+              "isActive": true,
+              "components": [
+                "Transform"
+              ],
+              "siblingIndex": 0,
+              "tag": "Untagged",
+              "layer": 0,
+              "children": [
+                {
+                  "name": "J_Bip_C_Hips",
+                  "isActive": true,
+                  "components": [
+                    "Transform"
+                  ],
+                  "siblingIndex": 0,
+                  "tag": "Untagged",
+                  "layer": 0,
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "Face",
+              "isActive": true,
+              "components": [
+                "Transform",
+                "SkinnedMeshRenderer"
+              ],
+              "siblingIndex": 1,
+              "tag": "Untagged",
+              "layer": 0,
+              "children": []
+            },
+            {
+              "name": "Body",
+              "isActive": true,
+              "components": [
+                "Transform",
+                "SkinnedMeshRenderer"
+              ],
+              "siblingIndex": 2,
+              "tag": "Untagged",
+              "layer": 0,
+              "children": []
+            },
+            {
+              "name": "Hair",
+              "isActive": true,
+              "components": [
+                "Transform",
+                "SkinnedMeshRenderer"
+              ],
+              "siblingIndex": 3,
+              "tag": "Untagged",
+              "layer": 0,
+              "children": []
+            },
+            {
+              "name": "secondary",
+              "isActive": true,
+              "components": [
+                "Transform",
+                "VRM10SpringBoneColliderGroup",
+                "VRM10SpringBoneColliderGroup",
+                "VRM10SpringBoneColliderGroup",
+                "VRM10SpringBoneColliderGroup",
+                "VRM10SpringBoneColliderGroup",
+                "VRM10SpringBoneColliderGroup",
+                "VRM10SpringBoneColliderGroup",
+                "VRM10SpringBoneColliderGroup",
+                "VRM10SpringBoneColliderGroup",
+                "VRM10SpringBoneColliderGroup",
+                "VRM10SpringBoneColliderGroup",
+                "VRM10SpringBoneColliderGroup"
+              ],
+              "siblingIndex": 4,
+              "tag": "Untagged",
+              "layer": 0,
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
