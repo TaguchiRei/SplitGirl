@@ -21,7 +21,7 @@ Shader "Custom/SplitShader"
     {
         Tags { "RenderType" = "Opaque" "RenderPipeline" = "UniversalPipeline" "Queue" = "Geometry" }
 
-        // 断面を描くため全パスで裏面も描く
+        // 断面を描くため、表面と断面を分けたパス以外は裏面も描く
         Cull Off
 
         HLSLINCLUDE
@@ -57,6 +57,8 @@ Shader "Custom/SplitShader"
             Name "ForwardLit"
             Tags { "LightMode" = "UniversalForward" }
 
+            Cull Back
+
             HLSLPROGRAM
             #pragma vertex Vert
             #pragma fragment Frag
@@ -72,72 +74,35 @@ Shader "Custom/SplitShader"
             #pragma multi_compile_instancing
             #pragma instancing_options renderinglayer
 
-            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
+            #include "SplitShaderForward.hlsl"
+            ENDHLSL
+        }
 
-            struct Attributes
-            {
-                float4 positionOS : POSITION;
-                float3 normalOS   : NORMAL;
-                float2 uv         : TEXCOORD0;
-                UNITY_VERTEX_INPUT_INSTANCE_ID
-            };
+        // 断面。URP は SRPDefaultUnlit のパスも不透明描画で一緒に描くので、表面と別のパスにできる。
+        // 断面は裏面の深度で描くため、SSAO からは凹んだ穴に見えて暗くなる。そのためこのパスだけ SSAO を使わない
+        Pass
+        {
+            Name "ForwardCap"
+            Tags { "LightMode" = "SRPDefaultUnlit" }
 
-            struct Varyings
-            {
-                float4 positionHCS : SV_POSITION;
-                float3 positionWS  : TEXCOORD0;
-                float3 normalWS    : TEXCOORD1;
-                float2 uv          : TEXCOORD2;
-                UNITY_VERTEX_INPUT_INSTANCE_ID
-            };
+            Cull Front
 
-            Varyings Vert(Attributes v)
-            {
-                Varyings o;
-                UNITY_SETUP_INSTANCE_ID(v);
-                UNITY_TRANSFER_INSTANCE_ID(v, o);
-                o.positionWS  = TransformObjectToWorld(v.positionOS.xyz);
-                o.positionHCS = TransformWorldToHClip(o.positionWS);
-                o.normalWS    = TransformObjectToWorldNormal(v.normalOS);
-                o.uv          = TRANSFORM_TEX(v.uv, _BaseMap);
-                return o;
-            }
+            HLSLPROGRAM
+            #pragma vertex Vert
+            #pragma fragment Frag
 
-            half4 Frag(Varyings i, FRONT_FACE_TYPE frontFace : FRONT_FACE_SEMANTIC) : SV_Target
-            {
-                UNITY_SETUP_INSTANCE_ID(i);
-                bool isCap = SplitPlane_ClipAndCheckCap(i.positionWS, IS_FRONT_VFACE(frontFace, true, false));
+            #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE _MAIN_LIGHT_SHADOWS_SCREEN
+            #pragma multi_compile _ _ADDITIONAL_LIGHTS_VERTEX _ADDITIONAL_LIGHTS
+            #pragma multi_compile_fragment _ _ADDITIONAL_LIGHT_SHADOWS
+            #pragma multi_compile_fragment _ _SHADOWS_SOFT _SHADOWS_SOFT_LOW _SHADOWS_SOFT_MEDIUM _SHADOWS_SOFT_HIGH
+            #pragma multi_compile _ _LIGHT_LAYERS
+            #pragma multi_compile _ _CLUSTER_LIGHT_LOOP
+            #pragma multi_compile_fog
+            #pragma multi_compile_instancing
+            #pragma instancing_options renderinglayer
 
-                // 断面は面上の点として照らす
-                float3 positionWS = isCap ? SplitPlane_CapPositionWS(i.positionWS) : i.positionWS;
-                half3 normalWS = isCap ? SplitPlane_CapNormalWS(SplitPlane_Side()) : normalize(i.normalWS);
-                half3 albedo = isCap
-                    ? _CapColor.rgb
-                    : SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, i.uv).rgb * _BaseColor.rgb;
-
-                InputData inputData = (InputData)0;
-                inputData.positionWS = positionWS;
-                inputData.positionCS = i.positionHCS;
-                inputData.normalWS = normalWS;
-                inputData.viewDirectionWS = GetWorldSpaceNormalizeViewDir(positionWS);
-                inputData.shadowCoord = TransformWorldToShadowCoord(positionWS);
-                inputData.fogCoord = ComputeFogFactor(TransformWorldToHClip(positionWS).z);
-                inputData.bakedGI = SampleSH(normalWS);
-                inputData.normalizedScreenSpaceUV = GetNormalizedScreenSpaceUV(i.positionHCS);
-                inputData.shadowMask = half4(1, 1, 1, 1);
-
-                SurfaceData surfaceData = (SurfaceData)0;
-                surfaceData.albedo = albedo;
-                surfaceData.alpha = 1;
-                surfaceData.smoothness = _Smoothness;
-                surfaceData.metallic = _Metallic;
-                surfaceData.occlusion = 1;
-                surfaceData.normalTS = half3(0, 0, 1);
-
-                half4 color = UniversalFragmentPBR(inputData, surfaceData);
-                color.rgb = MixFog(color.rgb, inputData.fogCoord);
-                return color;
-            }
+            #define SPLITPLANE_CAP_PASS
+            #include "SplitShaderForward.hlsl"
             ENDHLSL
         }
 
