@@ -1,7 +1,10 @@
 {
-    "name": "SplitGirl.View",
-    "rootNamespace": "",
-    "references": ["SplitGirl.BlackBoard"],
+    "name": "SplitGirl.Application.Runtime",
+    "rootNamespace": "SplitGirl.Application",
+    "references": [
+        "SplitGirl.BlackBoard.Runtime",
+        "UsefulToolkit.Framework.BlackBoard.Runtime"
+    ],
     "includePlatforms": [],
     "excludePlatforms": [],
     "allowUnsafeCode": false,

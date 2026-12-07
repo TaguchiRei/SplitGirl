@@ -1,7 +1,9 @@
 {
-    "name": "SplitGirl.BlackBoard",
-    "rootNamespace": "",
-    "references": [],
+    "name": "SplitGirl.Controller.Runtime",
+    "rootNamespace": "SplitGirl.Controller",
+    "references": [
+        "Unity.InputSystem"
+    ],
     "includePlatforms": [],
     "excludePlatforms": [],
     "allowUnsafeCode": false,

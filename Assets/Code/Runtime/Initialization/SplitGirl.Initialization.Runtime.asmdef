@@ -1,0 +1,24 @@
+{
+    "name": "SplitGirl.Initialization.Runtime",
+    "rootNamespace": "SplitGirl.Initialization",
+    "references": [
+        "SplitGirl.Controller.Runtime",
+        "SplitGirl.Application.Runtime",
+        "SplitGirl.BlackBoard.Runtime",
+        "SplitGirl.View.Runtime",
+        "UsefulToolkit.Framework.Initialization.Runtime",
+        "UsefulToolkit.Framework.BlackBoard.Runtime",
+        "UsefulToolkit.Framework.Runtime",
+        "UsefulToolkit.Utility",
+        "Unity.InputSystem"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
