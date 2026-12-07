@@ -7,6 +7,13 @@
       "dependencies": {},
       "hash": "a77a1b4a89824fb6df293099de3060daf2a432c1"
     },
+    "com.rei.usefultoolkit.framework": {
+      "version": "https://github.com/TaguchiRei/UsefulToolkit.git?path=Packages/com.rei.usefultoolkit.framework",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {},
+      "hash": "65d8457d535417622f31c84dffe70c4e109f1bba"
+    },
     "com.unity.2d.sprite": {
       "version": "1.0.0",
       "depth": 1,
