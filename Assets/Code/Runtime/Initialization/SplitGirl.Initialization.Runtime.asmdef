@@ -10,6 +10,8 @@
         "UsefulToolkit.Framework.BlackBoard.Runtime",
         "UsefulToolkit.Framework.Runtime",
         "UsefulToolkit.Utility",
+        "UsefulToolkit.Input.Initialization.Runtime",
+        "UsefulToolkit.Input.BlackBoard.Runtime",
         "Unity.InputSystem"
     ],
     "includePlatforms": [],
