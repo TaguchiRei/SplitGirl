@@ -1,6 +1,6 @@
 {
-    "name": "SplitGirl.View.Runtime",
-    "rootNamespace": "SplitGirl.View",
+    "name": "SplitGirl.EngineService.Runtime",
+    "rootNamespace": "SplitGirl.EngineService",
     "references": [
         "SplitGirl.BlackBoard.Runtime",
         "UsefulToolkit.Framework.BlackBoard.Runtime"
