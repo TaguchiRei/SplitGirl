@@ -23,8 +23,12 @@ namespace SplitGirl.Application
 
             playerBoard.RegisterSceneState<IPlayerMoveState>(_moveState, ingameSceneId);
             
-            if (!blackBoard.TryGetEventBoard())
             return true;
+        }
+
+        public void OnMoveModeChange()
+        {
+            
         }
     }
 }

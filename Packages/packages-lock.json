@@ -15,14 +15,14 @@
         "com.rei.usefultoolkit.framework": "1.0.0",
         "com.unity.nuget.newtonsoft-json": "3.2.1"
       },
-      "hash": "65d8457d535417622f31c84dffe70c4e109f1bba"
+      "hash": "ddd47aa034861079ec285ba8b5e7ad97ce2dbde9"
     },
     "com.rei.usefultoolkit.framework": {
       "version": "https://github.com/TaguchiRei/UsefulToolkit.git?path=Packages/com.rei.usefultoolkit.framework",
       "depth": 0,
       "source": "git",
       "dependencies": {},
-      "hash": "65d8457d535417622f31c84dffe70c4e109f1bba"
+      "hash": "ddd47aa034861079ec285ba8b5e7ad97ce2dbde9"
     },
     "com.rei.usefultoolkit.gitsupport": {
       "version": "https://github.com/TaguchiRei/UsefulToolkit.git?path=Packages/com.rei.usefultoolkit.gitsupport",
@@ -31,7 +31,7 @@
       "dependencies": {
         "com.rei.usefultoolkit.framework": "1.0.0"
       },
-      "hash": "65d8457d535417622f31c84dffe70c4e109f1bba"
+      "hash": "ddd47aa034861079ec285ba8b5e7ad97ce2dbde9"
     },
     "com.rei.usefultoolkit.input": {
       "version": "https://github.com/TaguchiRei/UsefulToolkit.git?path=Packages/com.rei.usefultoolkit.input",
@@ -41,7 +41,7 @@
         "com.rei.usefultoolkit.framework": "1.0.0",
         "com.unity.inputsystem": "1.18.0"
       },
-      "hash": "65d8457d535417622f31c84dffe70c4e109f1bba"
+      "hash": "ddd47aa034861079ec285ba8b5e7ad97ce2dbde9"
     },
     "com.rei.usefultoolkit.worktrack": {
       "version": "https://github.com/TaguchiRei/UsefulToolkit.git?path=Packages/com.rei.usefultoolkit.worktrack",
@@ -50,7 +50,7 @@
       "dependencies": {
         "com.rei.usefultoolkit.framework": "1.0.0"
       },
-      "hash": "65d8457d535417622f31c84dffe70c4e109f1bba"
+      "hash": "ddd47aa034861079ec285ba8b5e7ad97ce2dbde9"
     },
     "com.unity.2d.sprite": {
       "version": "1.0.0",
